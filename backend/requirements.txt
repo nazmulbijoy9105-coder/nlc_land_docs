@@ -24,3 +24,6 @@ python-dotenv==1.0.1
 aiofiles==23.2.1
 cryptography==42.0.7
 hashlib2==1.0.0
+
+# Test runner for bridge and deterministic unit tests
+pytest==8.2.2
