@@ -49,6 +49,10 @@ class Settings(BaseSettings):
     # Storage
     SUPABASE_BUCKET: str = "land-evidence"
 
+    # POPY service-to-service bridge
+    POPY_INTERNAL_VERIFY_URL: Optional[str] = None
+    POPY_NLC_BRIDGE_SECRET: Optional[str] = None
+
     # Admin
     ADMIN_SECRET_KEY: str = "nlc-admin-2024"
 
