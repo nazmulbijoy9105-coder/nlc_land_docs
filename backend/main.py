@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.core.database import init_db
-from app.api import auth, cases, documents, payments, reports, admin
+from app.api import auth, cases, documents, payments, reports, admin, popy_integration
 
 if settings.SENTRY_DSN:
     sentry_sdk.init(dsn=settings.SENTRY_DSN, traces_sample_rate=0.2)
@@ -36,6 +36,7 @@ app.include_router(documents.router, prefix="/api/v1")
 app.include_router(payments.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
+app.include_router(popy_integration.router, prefix="/api/v1")
 
 @app.get("/")
 async def root():
